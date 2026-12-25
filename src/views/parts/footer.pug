@@ -2,19 +2,25 @@ footer.site-footer
   .container
     .footer-grid
       .footer-brand
-        .footer-brand-name
-          img(src='https://electerm.org/electerm.png', alt='electerm')
-          span electerm
+        a.brand(href='https://electerm.org')
+          img(src='https://electerm.org/electerm.png' alt='electerm' width=108 height=38)
         p #{lang.footerBrandDesc}
       .footer-col
-        h4 #{lang.footerProduct}
+        h2 #{lang.footerProduct}
         ul
           li: a(href='https://electerm.org', target='_blank', rel='noreferrer') #{lang.footerElecterm}
           li: a(href='https://github.com/electerm/electerm/releases', target='_blank', rel='noreferrer') #{lang.footerDownloads}
-          li: a(href='/deb/') #{lang.footerDebianRepo}
-          li: a(href='/rpm/') #{lang.footerRpmRepo}
+          li: a(href='https://play.google.com/store/apps/details?id=org.electerm.electerm') Google Play
+          li: a(href=home + 'deb/') #{lang.footerDebianRepo}
+          li: a(href=home + 'rpm/') #{lang.footerRpmRepo}
       .footer-col
-        h4 #{lang.footerCommunity}
+        h2= lang.categoryResources
+        ul
+          li: a(href='https://docs.electerm.org')= lang.footerDocumentation
+          li: a(href='https://github.com/electerm/electerm/wiki')= lang.linkWiki
+          li: a(href='https://github.com/electerm/electerm/wiki/Know-issues')= lang.linkKnownIssues
+      .footer-col
+        h2 #{lang.footerCommunity}
         ul
           li: a(href='https://github.com/electerm/electerm', target='_blank', rel='noreferrer') #{lang.footerGithub}
           li: a(href='https://github.com/electerm/electerm/discussions', target='_blank', rel='noreferrer') #{lang.footerDiscussions}
@@ -25,5 +31,4 @@ footer.site-footer
       .footer-bottom-links
         a(href='/privacy-policy/') #{lang.footerPrivacyPolicy}
         a(href='https://html5beta.com', target='_blank', rel='noreferrer') #{lang.footerAuthor}
-        a(href='http://github.com/zxdong262', target='_blank', rel='noreferrer') GitHub
-  .watermark
+        a(href='https://github.com/zxdong262', target='_blank', rel='noreferrer') GitHub

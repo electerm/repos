@@ -7,8 +7,17 @@
   "lang": {
     "desc": "Electerm 软件包仓库 — Debian/Ubuntu 和 Fedora/RHEL/CentOS 系统官方仓库",
 
+    "overview": "概览",
+    "darkMode": "深色模式",
+    "linux": "Linux 版 Electerm",
+    "signed": "GPG 签名",
+    "updates": "自动更新",
+    "otherDownloads": "其他下载方式",
+    "copied": "已复制",
+    "copyError": "复制失败",
+
     "homeTitle": "软件包仓库",
-    "homeTagline": "官方软件包仓库，支持在 Debian/Ubuntu 和 Fedora/RHEL/CentOS 系统上轻松安装和自动更新",
+    "homeTagline": "通过 Linux 软件包管理器安装和更新 Electerm。",
 
     "debTitle": "Debian 仓库",
     "debSubtitle": "官方 APT 仓库，支持在 Debian/Ubuntu 系统上轻松安装和自动更新",
@@ -72,21 +81,21 @@
     "rpmCopy": "复制",
 
     "headerElecterm": "Electerm 主页",
-    "headerDebianRepo": "Debian 仓库",
-    "headerRpmRepo": "RPM 仓库",
+    "headerDebianRepo": "Debian",
+    "headerRpmRepo": "RPM",
     "headerPrivacy": "隐私",
     "headerLanguages": "语言",
 
     "heroSetupRepo": "配置仓库",
     "heroVisitHome": "访问 electerm.org",
 
-    "reposTitle": "可用仓库",
+    "reposTitle": "选择你的发行版",
     "reposSubtitle": "本站托管的软件包仓库",
-    "repoDebName": "Debian/APT 仓库",
-    "repoDebDesc": "GPG 签名的 APT 仓库，用于在 Debian、Ubuntu 及其他 APT 系 Linux 发行版上轻松安装 electerm。",
-    "repoRpmName": "RPM/YUM 仓库",
-    "repoRpmDesc": "GPG 签名的 RPM 仓库，用于在 Fedora、RHEL、CentOS 及其他 RPM 系 Linux 发行版上轻松安装 electerm。",
-    "repoSetupLink": "配置",
+    "repoDebName": "Debian / Ubuntu",
+    "repoDebDesc": "适用于使用 APT 的 Debian、Ubuntu 及其他基于 Debian 的发行版。",
+    "repoRpmName": "Fedora / RHEL",
+    "repoRpmDesc": "适用于使用 DNF 或 YUM 的 Fedora、RHEL、CentOS 及其他基于 RPM 的发行版。",
+    "repoSetupLink": "查看配置指南",
     "repoMoreTitle": "更多仓库",
     "repoMoreDesc": "未来可能添加更多软件包仓库，敬请期待。",
     "repoComingSoon": "即将推出",
@@ -103,7 +112,7 @@
     "linkIssues": "报告问题",
     "linkSponsor": "赞助",
 
-    "footerBrandDesc": "Electerm 官方软件包仓库 — 终端/SSH/SFTP/Telnet/串口/RDP/VNC/Spice 客户端。",
+    "footerBrandDesc": "Electerm 终端和 SSH 客户端的官方 Linux 软件包仓库。",
     "footerProduct": "产品",
     "footerElecterm": "Electerm 主页",
     "footerDownloads": "下载",

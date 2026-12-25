@@ -7,8 +7,17 @@
   "lang": {
     "desc": "Electerm package repositories — official repositories for Debian/Ubuntu and Fedora/RHEL/CentOS systems",
 
-    "homeTitle": "Package Repositories",
-    "homeTagline": "Official package repositories for easy installation and automatic updates on Debian/Ubuntu and Fedora/RHEL/CentOS systems",
+    "overview": "Overview",
+    "darkMode": "Dark mode",
+    "linux": "Electerm for Linux",
+    "signed": "GPG signed",
+    "updates": "Automatic updates",
+    "otherDownloads": "Other downloads",
+    "copied": "Copied",
+    "copyError": "Copy failed",
+
+    "homeTitle": "Package repositories",
+    "homeTagline": "Install Electerm and keep it up to date with your Linux package manager.",
 
     "debTitle": "Debian Repository",
     "debSubtitle": "Official APT repository for easy installation and automatic updates on Debian/Ubuntu systems",
@@ -72,21 +81,21 @@
     "rpmCopy": "Copy",
 
     "headerElecterm": "Electerm Home",
-    "headerDebianRepo": "Debian Repo",
-    "headerRpmRepo": "RPM Repo",
+    "headerDebianRepo": "Debian",
+    "headerRpmRepo": "RPM",
     "headerPrivacy": "Privacy",
     "headerLanguages": "Languages",
 
     "heroSetupRepo": "Set Up Repository",
     "heroVisitHome": "Visit electerm.org",
 
-    "reposTitle": "Available Repositories",
+    "reposTitle": "Choose your distribution",
     "reposSubtitle": "Package repositories hosted on this site",
-    "repoDebName": "Debian/APT Repository",
-    "repoDebDesc": "GPG-signed APT repository for easy installation of electerm on Debian, Ubuntu, and other APT-based Linux distributions.",
-    "repoRpmName": "RPM/YUM Repository",
-    "repoRpmDesc": "GPG-signed RPM repository for easy installation of electerm on Fedora, RHEL, CentOS, and other RPM-based Linux distributions.",
-    "repoSetupLink": "Set up",
+    "repoDebName": "Debian / Ubuntu",
+    "repoDebDesc": "Use APT on Debian, Ubuntu, or other Debian-based distributions.",
+    "repoRpmName": "Fedora / RHEL",
+    "repoRpmDesc": "Use DNF or YUM on Fedora, RHEL, CentOS, or other RPM-based distributions.",
+    "repoSetupLink": "View setup guide",
     "repoMoreTitle": "More Repositories",
     "repoMoreDesc": "We may add additional package repositories in the future. Stay tuned.",
     "repoComingSoon": "Coming Soon",
@@ -103,7 +112,7 @@
     "linkIssues": "Report Issues",
     "linkSponsor": "Sponsor",
 
-    "footerBrandDesc": "Official package repositories for Electerm — Terminal/SSH/SFTP/Telnet/Serial port/RDP/VNC/Spice client.",
+    "footerBrandDesc": "Official Linux package repositories for the Electerm terminal and SSH client.",
     "footerProduct": "Product",
     "footerElecterm": "Electerm Home",
     "footerDownloads": "Downloads",

@@ -1,59 +1,46 @@
+include icons
+- const localeRoot = item => item.slug ? '/' + item.slug + '/' : '/'
+- const home = localeRoot(langs.find(item => item.langCode === langCode))
+- const language = langCode === 'zh-CN' ? '中文' : 'EN'
 header.site-header
   .container.header-inner
-    a.header-logo(href='/')
-      img(src='https://electerm.org/electerm.png', alt='electerm')
-
+    a.brand(href=home)
+      img(src='https://electerm.org/electerm.png' alt='electerm' width=128 height=44)
     nav.header-nav
-      a(href='https://electerm.org', target='_blank', rel='noreferrer') #{lang.headerElecterm}
-      a(href='/deb/') #{lang.headerDebianRepo}
-      a(href='/rpm/') #{lang.headerRpmRepo}
-      a(href='/privacy-policy/') #{lang.headerPrivacy}
-      a.header-github-link(href='https://github.com/electerm/electerm', target='_blank', rel='noreferrer')
-        span GitHub
-        if starCount
-          span.header-star-badge
-            svg.header-star-icon(width='14' height='14' viewBox='0 0 16 16' fill='currentColor')
-              path(d='M8 .25a.75.75 0 0 1 .673.418l1.882 3.815 4.21.612a.75.75 0 0 1 .416 1.279l-3.046 2.97.719 4.192a.75.75 0 0 1-1.088.791L8 12.347l-3.766 1.98a.75.75 0 0 1-1.088-.79l.72-4.194L.818 6.374a.75.75 0 0 1 .416-1.28l4.21-.611L7.327.668A.75.75 0 0 1 8 .25z')
-            span= starCount >= 1000 ? (starCount / 1000).toFixed(1).replace(/\.0$/, '') + 'k' : starCount
-
+      each label, path in { '': lang.overview, 'deb/': lang.headerDebianRepo, 'rpm/': lang.headerRpmRepo }
+        a(href=home + path aria-current=!isNotFound && currentPage === path ? 'page' : null)= label
     .header-actions
-      .lang-dropdown
-        button.lang-toggle(type='button', onclick='this.parentElement.classList.toggle("open")')
-          span.flag #{currFlag}
-          span #{langCode}
-          span.arrow ▾
-        .lang-menu
-          each item in langs
-            a(href=`${item.url}${currentPage}`)
-              span.flag #{item.flag}
-              span #{item.name}
-      button.mobile-menu-btn(type='button', onclick='document.querySelector(".mobile-nav").classList.toggle("open")')
-        svg(width='24' height='24' viewBox='0 0 24 24' fill='none' stroke='currentColor' stroke-width='2')
-          line(x1='3' y1='6' x2='21' y2='6')
-          line(x1='3' y1='12' x2='21' y2='12')
-          line(x1='3' y1='18' x2='21' y2='18')
-
-nav.mobile-nav
-  a(href='https://electerm.org', target='_blank', rel='noreferrer') #{lang.headerElecterm}
-  a(href='/deb/') #{lang.headerDebianRepo}
-  a(href='/rpm/') #{lang.headerRpmRepo}
-  a(href='/privacy-policy/') #{lang.headerPrivacy}
-  a.header-github-link(href='https://github.com/electerm/electerm', target='_blank', rel='noreferrer')
-    span GitHub
-    if starCount
-      span.header-star-badge
-        svg.header-star-icon(width='14' height='14' viewBox='0 0 16 16' fill='currentColor')
-          path(d='M8 .25a.75.75 0 0 1 .673.418l1.882 3.815 4.21.612a.75.75 0 0 1 .416 1.279l-3.046 2.97.719 4.192a.75.75 0 0 1-1.088.791L8 12.347l-3.766 1.98a.75.75 0 0 1-1.088-.79l.72-4.194L.818 6.374a.75.75 0 0 1 .416-1.28l4.21-.611L7.327.668A.75.75 0 0 1 8 .25z')
-        span= starCount >= 1000 ? (starCount / 1000).toFixed(1).replace(/\.0$/, '') + 'k' : starCount
-  h4(style='padding:16px 0 8px;font-size:0.85rem;color:var(--color-text-secondary)') #{lang.headerLanguages}
-  .mobile-lang-list
-    each item in langs
-      a(href=`${item.url}${currentPage}`)
-        span.flag #{item.flag}
-        span #{item.name}
-
+      a.github(href='https://github.com/electerm/electerm' target='_blank' rel='noreferrer' aria-label='GitHub')
+        +icon('github', 21)
+        if starCount
+          span= starCount >= 1000 ? (starCount / 1000).toFixed(1).replace(/\.0$/, '') + 'k' : starCount
+        else
+          span GitHub
+      if !isNotFound && currentPage !== 'privacy-policy'
+        details.languages
+          summary(aria-label=language + ' · ' + lang.headerLanguages)
+            +icon('globe', 18)
+            span= language
+            +icon('chevron', 15)
+          .language-menu
+            each item in langs
+              a(href=localeRoot(item) + currentPage lang=item.langCode)
+                = item.name
+                if langCode === item.langCode
+                  +icon('check', 16)
+      button.theme-toggle(type='button' aria-label=lang.darkMode hidden)
+        +icon('moon')
+        +icon('sun')
 script.
-  document.addEventListener('click', function(e) {
-    var dd = document.querySelector('.lang-dropdown');
-    if (dd && !dd.contains(e.target)) dd.classList.remove('open');
-  })
+  const languages = document.querySelector('.languages')
+  if (languages) {
+    document.addEventListener('click', event => {
+      if (!languages.contains(event.target)) languages.open = false
+    })
+    languages.addEventListener('keydown', event => {
+      if (event.key === 'Escape') {
+        languages.open = false
+        languages.querySelector('summary').focus()
+      }
+    })
+  }
