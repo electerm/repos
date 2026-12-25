@@ -1,6 +1,9 @@
-// EthicalAds — single element; JS toggles data-ea-type and .horizontal class.
-//  >= 1420px: vertical image ad (corner card)
-//  480px-1419px: horizontal image ad (bottom bar)
-//  < 480px: text ad (bottom bar)
-#ethical-ad.ethical-ad-wrapper
-  .ethical-ad-unit(data-ea-publisher="electermorg", data-ea-type="image")
+#ethical-ad.ethical-ad-wrapper(hidden data-country-url='/api/country')
+  button.ad-close-btn(type='button' aria-label=langCode === 'zh-CN' ? '关闭广告' : 'Close ad') ×
+  .ethical-ad-unit.adaptive(
+    data-ea-publisher='electermorg'
+    data-ea-type='image'
+  )
+
+script(type='module')
+  include ../../ethical-ads.js
