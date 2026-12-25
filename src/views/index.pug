@@ -12,68 +12,46 @@ html(lang=langCode)
   body
     include ./parts/header
 
-    section.hero
-      .container
-        img.hero-logo(src='https://electerm.org/electerm.png', alt='electerm')
-        h1 electerm #{lang.homeTitle}
-        p.hero-tagline #{lang.homeTagline}
-        .hero-cta
-          a.hero-btn.hero-btn-primary(href='/deb/')
-            | 🐧 #{lang.repoDebName}
-          a.hero-btn.hero-btn-primary(href='/rpm/')
-            | 📦 #{lang.repoRpmName}
-          a.hero-btn.hero-btn-secondary(href='https://electerm.org', target='_blank', rel='noreferrer')
-            | #{lang.heroVisitHome}
+    main.container.home
+      section.hero
+        include parts/package.svg
+        .hero-content
+          .eyebrow
+            +icon('terminal', 19)
+            = lang.linux
+          h1= lang.homeTitle
+          p= lang.homeTagline
+          .features
+            span
+              +icon('shield', 18)
+              = lang.signed
+            span
+              +icon('refresh', 18)
+              = lang.updates
 
-    section.repos-section
-      .container
-        .section-header
-          h2 #{lang.reposTitle}
-          p #{lang.reposSubtitle}
-        .repos-grid
-          .repo-card
-            .repo-icon 🐧
-            h3 #{lang.repoDebName}
-            p #{lang.repoDebDesc}
-            a.repo-link(href='/deb/') #{lang.repoSetupLink} →
-          .repo-card
-            .repo-icon 📦
-            h3 #{lang.repoRpmName}
-            p #{lang.repoRpmDesc}
-            a.repo-link(href='/rpm/') #{lang.repoSetupLink} →
-          .repo-card.repo-card-future
-            .repo-icon 🚧
-            h3 #{lang.repoMoreTitle}
-            p #{lang.repoMoreDesc}
-            span.repo-coming-soon #{lang.repoComingSoon}
+      section.repositories
+        .section-heading
+          h2= lang.reposTitle
+          a(href='https://github.com/electerm/electerm/releases' target='_blank' rel='noreferrer')
+            = lang.otherDownloads
+            +icon('external', 16)
+        .repo-grid
+          each repo in ['deb', 'rpm']
+            - const deb = repo === 'deb'
+            a.repo-card(href=home + repo + '/')
+              .repo-title
+                img(src='/' + repo + '.svg' alt='' width=44 height=44)
+                h3= deb ? lang.repoDebName : lang.repoRpmName
+                code= '.' + repo
+              p= deb ? lang.repoDebDesc : lang.repoRpmDesc
+              .card-bottom
+                span
+                  +icon('chip', 17)
+                  = deb ? 'amd64' : 'x86_64'
+                strong
+                  = lang.repoSetupLink
+                  +icon('arrow', 18)
 
-    section.links-section
-      .container
-        .section-header
-          h2 #{lang.linksTitle}
-          p #{lang.linksSubtitle}
-        .links-grid
-          .link-category
-            h3 #{lang.categoryOfficial}
-            ul.link-list
-              li: a(href='https://electerm.org', target='_blank', rel='noreferrer') electerm.org
-              li: a(href='https://github.com/electerm/electerm', target='_blank', rel='noreferrer') GitHub
-              li: a(href='https://github.com/electerm/electerm/releases', target='_blank', rel='noreferrer') #{lang.linkReleases}
-          .link-category
-            h3 #{lang.categoryResources}
-            ul.link-list
-              li: a(href='/deb/') #{lang.footerDebianRepo}
-              li: a(href='/rpm/') #{lang.footerRpmRepo}
-              li: a(href='https://github.com/electerm/electerm/wiki', target='_blank', rel='noreferrer') #{lang.linkWiki}
-              li: a(href='https://github.com/electerm/electerm/wiki/Know-issues', target='_blank', rel='noreferrer') #{lang.linkKnownIssues}
-          .link-category
-            h3 #{lang.categoryCommunity}
-            ul.link-list
-              li: a(href='https://github.com/electerm/electerm/discussions', target='_blank', rel='noreferrer') #{lang.linkDiscussions}
-              li: a(href='https://github.com/electerm/electerm/issues', target='_blank', rel='noreferrer') #{lang.linkIssues}
-              li: a(href='https://electerm.org/sponsor-electerm/', target='_blank', rel='noreferrer') #{lang.linkSponsor}
-
-    #container
     include ./parts/ads
     include ./parts/footer
     include ./parts/react-footer

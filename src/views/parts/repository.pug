@@ -1,0 +1,72 @@
+block repository
+- const t = key => lang[repo + key]
+doctype html
+html(lang=langCode)
+  head
+    title #{siteName} - #{t('Title')}
+    meta(name='description' content=t('Subtitle'))
+    meta(name='keywords' content=keywords)
+    meta(property='og:title' content='electerm - ' + t('Title'))
+    meta(property='og:description' content=t('Subtitle'))
+    meta(name='twitter:title' content='electerm - ' + t('Title'))
+    meta(name='twitter:description' content=t('Subtitle'))
+    include react-header
+  body
+    include header
+    main.container.guide
+      .repo-title
+        img(src='/' + repo + '.svg' alt='' width=44 height=44)
+        h1= t('Title')
+      p= t('Subtitle')
+
+      .guide-grid
+        section.steps
+          h2= t('Installation')
+          each step, index in ['AddRepository', 'UpdateInstall']
+            .step
+              h3
+                span= index + 1
+                = t(step)
+              p= t(step + 'Desc')
+              .code-block
+                .code-bar
+                  span
+                    +icon('terminal', 16)
+                    | bash
+                  button.copy-button(type='button' aria-live='polite' data-copied=lang.copied data-error=lang.copyError)= t('Copy')
+                if index === 0
+                  block add
+                else
+                  block install
+          .success
+            +icon('check')
+            p= t('ThatsItDesc')
+        aside.details
+          h2= t('RepositoryDetails')
+          dl
+            dt= t('RepositoryUrl')
+            dd https://repos.electerm.org/#{repo}#{repo === 'rpm' ? '/' : ''}
+            if repo === 'deb'
+              dt= t('Distribution')
+              dd stable
+              dt= t('Component')
+              dd main
+            dt= t('Architecture')
+            dd= repo === 'deb' ? 'amd64' : 'x86_64'
+            dt= t('GpgKey')
+            dd: a(href='/' + repo + '/public.key')= t('DownloadPublicKey')
+
+      section.security
+        h2= t('SecurityFeatures')
+        .security-grid
+          each icon, feature in { GpgSigned: 'shield', HttpsTransport: 'lock', AutomatedUpdates: 'refresh', VerifiedPackages: 'check' }
+            div
+              h3
+                +icon(icon)
+                = t(feature + 'Title')
+              p= t(feature + 'Desc')
+
+    include ads
+    include footer
+    include react-footer
+    include copy-script

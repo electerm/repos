@@ -1,880 +1,500 @@
-/* ===== CSS Variables & Reset ===== */
 :root
-  --color-primary: #2563eb
-  --color-primary-dark: #1d4ed8
-  --color-primary-light: #dbeafe
-  --color-accent: #06b6d4
+  color-scheme light
   --color-bg: #ffffff
-  --color-bg-alt: #f8fafc
-  --color-text: #0f172a
-  --color-text-secondary: #64748b
-  --color-text-inverse: #ffffff
-  --color-border: #e2e8f0
-  --color-border-light: #f1f5f9
-  --color-success: #10b981
-  --color-warning: #f59e0b
-  --radius-sm: 6px
-  --radius-md: 10px
-  --radius-lg: 16px
-  --radius-xl: 24px
-  --shadow-sm: 0 1px 2px rgba(0,0,0,0.05)
-  --shadow-md: 0 4px 6px -1px rgba(0,0,0,0.07), 0 2px 4px -2px rgba(0,0,0,0.05)
-  --shadow-lg: 0 10px 15px -3px rgba(0,0,0,0.08), 0 4px 6px -4px rgba(0,0,0,0.04)
-  --shadow-xl: 0 20px 25px -5px rgba(0,0,0,0.08), 0 8px 10px -6px rgba(0,0,0,0.04)
-  --font-sans: -apple-system, BlinkMacSystemFont, 'Segoe UI', Roboto, 'Helvetica Neue', Arial, sans-serif
-  --font-mono: 'SF Mono', 'Fira Code', 'Fira Mono', 'Roboto Mono', monospace
-  --max-width: 1200px
-  --header-height: 64px
+  --color-bg-alt: #f6f8fa
+  --color-text: #151e2a
+  --color-text-secondary: #526073
+  --color-border: #dfe5eb
+  --color-primary: #007660
+  --color-primary-dark: #005346
+  --tint: #e0f6ef
+  --mono: ui-monospace, 'SFMono-Regular', Consolas, 'Liberation Mono', monospace
+  --shadow: 0 2px 4px rgba(14, 29, 44, .04)
+
+:root[data-theme='dark']
+  color-scheme dark
+  --color-bg: #10161d
+  --color-bg-alt: #19222c
+  --color-text: #f0f5fb
+  --color-text-secondary: #b1bfcd
+  --color-border: #303e4b
+  --color-primary: #64e3c4
+  --color-primary-dark: #b3ffec
+  --tint: #183e3b
+
+  .brand img
+    filter invert(1)
 
 *, *::before, *::after
   box-sizing border-box
   margin 0
   padding 0
 
-html
-  scroll-behavior smooth
-  -webkit-text-size-adjust 100%
-  overflow-x hidden
-
 body
-  font-family var(--font-sans)
-  color var(--color-text)
+  font-family -apple-system, BlinkMacSystemFont, 'Segoe UI', Roboto, Arial, sans-serif
+  line-height 1.55
   background var(--color-bg)
-  line-height 1.6
+  color var(--color-text)
   -webkit-font-smoothing antialiased
-  -moz-osx-font-smoothing grayscale
-  overflow-x hidden
 
-img
-  max-width 100%
-  height auto
+h1, h2, h3
+  letter-spacing -.03em
+  line-height 1.25
+
+h2
+  font-size clamp(1.3rem, 2.1vw, 1.65rem)
 
 a
   color var(--color-primary)
   text-decoration none
-  transition color 0.2s
 
 a:hover
   color var(--color-primary-dark)
 
-/* ===== Utility ===== */
+button, summary
+  color inherit
+  font inherit
+  border none
+  background none
+  cursor pointer
+
+:focus-visible
+  outline 3px solid var(--color-primary)
+  outline-offset 3px
+
+.icon
+  flex none
+
 .container
-  width 100%
-  max-width var(--max-width)
-  margin 0 auto
-  padding 0 20px
+  width calc(100% - 72px)
+  max-width 1120px
+  margin-inline auto
 
-@media (min-width: 768px)
-  .container
-    padding 0 32px
-
-.sr-only
-  position absolute
-  width 1px
-  height 1px
-  padding 0
-  margin -1px
-  overflow hidden
-  clip rect(0,0,0,0)
-  white-space nowrap
-  border 0
-
-/* ===== Header ===== */
+// Shared navigation
 .site-header
-  position sticky
-  top 0
-  z-index 100
-  background rgba(255,255,255,0.92)
-  backdrop-filter blur(12px)
-  -webkit-backdrop-filter blur(12px)
   border-bottom 1px solid var(--color-border)
-  height var(--header-height)
+  font-size .91rem
+  font-weight 500
+
+.header-inner, .header-nav, .header-actions, .header-actions a, summary, .theme-toggle:not([hidden])
+  display flex
+  align-items center
 
 .header-inner
-  display flex
-  align-items center
-  justify-content space-between
-  height var(--header-height)
+  min-height 74px
+  gap 56px
 
-.header-logo
-  display flex
-  align-items center
-  gap 10px
-  font-weight 700
-  font-size 1.15rem
-  color var(--color-text)
-  text-decoration none
-
-.header-logo:hover
-  color var(--color-text)
-
-.header-logo img
-  height 32px
-  width auto
+.brand img
+  display block
 
 .header-nav
-  display none
-  align-items center
-  gap 8px
-
-@media (min-width: 768px)
-  .header-nav
-    display flex
+  gap 30px
+  align-self stretch
 
 .header-nav a
-  padding 8px 14px
-  border-radius var(--radius-sm)
+  display grid
+  align-items center
+  height 100%
   color var(--color-text-secondary)
-  font-size 0.9rem
-  font-weight 500
-  transition all 0.15s
+  border-bottom 2px solid transparent
+  padding-top 2px
 
-.header-nav a:hover
-  color var(--color-text)
-  background var(--color-bg-alt)
-
-.header-github-link
-  display inline-flex
-  align-items center
-  gap 6px
-
-.header-star-badge
-  display inline-flex
-  align-items center
-  gap 3px
-  padding 1px 7px
-  border-radius 999px
-  background rgba(255, 196, 0, 0.12)
-  color #d4a300
-  font-size 0.75rem
-  font-weight 600
-  line-height 1.4
-
-.header-star-icon
-  flex-shrink 0
+.header-nav a[aria-current], .header-nav a:hover
+  color var(--color-primary)
+  border-color currentColor
 
 .header-actions
+  margin-left auto
+  gap 6px
+
+.github, summary, .theme-toggle
+  min-height 40px
+  justify-content center
+  border-radius 9px
+  padding 0 10px
+  gap 7px
+
+.header-actions a
+  color inherit
+
+.header-actions a:hover, summary:hover, .languages[open] summary, .theme-toggle:hover
+  background var(--color-bg-alt)
+  color var(--color-primary)
+
+.languages
+  position relative
+
+summary::-webkit-details-marker
+  display none
+
+.language-menu
+  position absolute
+  top calc(100% + 5px)
+  right 0
+  width 154px
+  z-index 2
+  background var(--color-bg)
+  border 1px solid var(--color-border)
+  box-shadow 0 10px 24px rgba(0,0,0,.12)
+  border-radius 12px
+  padding 5px
+
+.language-menu a
+  padding 10px
+  border-radius 8px
+  justify-content space-between
+
+.theme-toggle
+  width 40px
+  border 1px solid var(--color-border)
+
+.icon-sun, [data-theme='dark'] .icon-moon
+  display none
+
+[data-theme='dark'] .icon-sun
+  display block
+
+// Overview
+.home
+  padding 36px 0 72px
+
+.hero
+  position relative
+
+.hero-art
+  --platform: #f7fcff
+  --base-light: #e2f5f6
+  --base-mid: #b9e4e6
+  --base-shade: #93c9d1
+  --base-edge: #cce5ec
+  --outline: #55b6aa
+  --rim: #79c7bd
+  --lid: #ebfff9
+  --lid-mid: #c0f6e7
+  --highlight: #f5fffb
+  --front: #dcfff6
+  --front-shade: #83e2ce
+  --side: #a2eedc
+  --side-shade: #52bbae
+  --tape: #52c5b4
+  --ink: #075b55
+  position absolute
+  right 0
+  top 50%
+  transform translateY(-50%)
+  height 100%
+  width auto
+  color var(--color-primary)
+  pointer-events none
+
+[data-theme='dark'] .hero-art
+  --platform: #153846
+  --base-light: #263f51
+  --base-mid: #155059
+  --base-shade: #0a2736
+  --base-edge: #142d40
+  --outline: #98ffe3
+  --rim: #75ddcb
+  --lid: #6ce3ce
+  --lid-mid: #3cbca8
+  --highlight: #9fffe2
+  --front: #3ad6b1
+  --front-shade: #087576
+  --side: #28bd99
+  --side-shade: #0c4857
+  --tape: #127570
+  --ink: #ffffff
+
+  image
+    filter brightness(0) invert(1)
+
+.hero-content
+  position relative
+  padding 48px 0
+
+.eyebrow, .features, .features span, .section-heading, .section-heading a, .repo-title, .card-bottom, .card-bottom span, .card-bottom strong
   display flex
   align-items center
   gap 8px
 
-/* ===== Footer ===== */
-.site-footer
-  position relative
-  z-index 0
-  background #0f172a
-  color rgba(255,255,255,0.6)
-  padding 48px 0 24px
+.eyebrow
+  font 600 .82rem var(--mono)
+  text-transform uppercase
+  color var(--color-primary)
+  letter-spacing .11em
 
-  // Watermark logo in the reserved padding-bottom area (shown by JS when ad is visible)
-  .watermark
-    position absolute
-    bottom var(--watermark-bottom, 0)
-    left 0
-    right 0
-    height var(--watermark-height, 0)
-    background-image url('https://electerm.org/electerm.png')
-    background-position center
-    background-size var(--watermark-bg-size, 160px) auto
-    background-repeat no-repeat
-    z-index -1
-    opacity 0.07
-    pointer-events none
-    filter brightness(0) invert(1) drop-shadow(0 0 12px rgba(255,255,255,0.15))
+.hero h1
+  margin 16px 0 12px
+  font-size clamp(2.35rem, 4.4vw, 3.4rem)
+  letter-spacing -.047em
+  line-height 1.1
 
-.footer-grid
+.hero p
+  max-width 460px
+  color var(--color-text-secondary)
+  font-size 1.15rem
+
+.features
+  margin-top 30px
+  gap 24px
+  flex-wrap wrap
+  font-size .89rem
+  font-weight 500
+
+.features svg
+  color var(--color-primary)
+
+.repositories
+  margin-top 44px
+
+.section-heading, .card-bottom
+  justify-content space-between
+
+.section-heading a
+  color var(--color-text-secondary)
+  font-size .91rem
+  font-weight 500
+
+.section-heading a:hover
+  color var(--color-primary)
+
+.repo-grid, .guide-grid, .security-grid, .footer-grid
   display grid
-  grid-template-columns 1fr
-  gap 32px
-  margin-bottom 40px
+  gap 24px
+  grid-template-columns repeat(2, minmax(0, 1fr))
 
-@media (min-width: 480px)
-  .footer-grid
-    grid-template-columns repeat(2, 1fr)
+.repo-grid
+  margin-top 22px
 
-@media (min-width: 768px)
-  .footer-grid
-    grid-template-columns 2fr repeat(3, 1fr)
+.repo-card, .details
+  border 1px solid var(--color-border)
+  border-radius 16px
+  padding 28px
+  box-shadow var(--shadow)
 
-.footer-brand
-  max-width 280px
+.repo-card
+  display flex
+  flex-direction column
+  color inherit
+  transition border-color .18s, box-shadow .18s
 
-.footer-brand-name
+.repo-card:hover
+  color inherit
+  border-color var(--color-primary)
+  box-shadow 0 5px 18px rgba(0, 100, 90, .09)
+
+.repo-title
+  gap 14px
+
+.repo-title h3
+  font-size 1.38rem
+
+.repo-title code
+  margin-left auto
+  font 500 .81rem var(--mono)
+  background var(--color-bg-alt)
+  color var(--color-text-secondary)
+  border 1px solid var(--color-border)
+  padding 4px 9px
+  border-radius 7px
+
+.repo-card p
+  margin 18px 0 24px
+  max-width 46ch
+
+.repo-card p, .guide p, .details dt, .card-bottom span
+  color var(--color-text-secondary)
+
+.card-bottom
+  border-top 1px solid var(--color-border)
+  padding-top 20px
+  margin-top auto
+  font-size .95rem
+
+.card-bottom span
+  font 500 .86rem var(--mono)
+
+.card-bottom strong
+  font-weight 600
+  color var(--color-primary)
+
+// Setup guides
+.guide
+  padding 56px 0 72px
+
+.guide h1
+  font-size clamp(1.75rem, 4vw, 2.55rem)
+
+.guide > p
+  margin 14px 0 36px
+  max-width 68ch
+  font-size 1.07rem
+
+.guide-grid
+  grid-template-columns minmax(0, 1fr) 326px
+  gap 44px
+  align-items start
+
+.step
+  margin-top 26px
+
+.guide h3, .success, .code-bar, .code-bar span
   display flex
   align-items center
   gap 10px
-  color white
-  font-weight 700
-  font-size 1.1rem
-  margin-bottom 12px
 
-.footer-brand-name img
+.guide h3
+  font-size 1.1rem
+
+.step h3 span
+  display grid
+  place-items center
+  width 28px
   height 28px
+  background var(--tint)
+  border-radius 50%
+  color var(--color-primary)
+  font-size .9rem
+
+.step p
+  margin 10px 0 14px
+
+.code-block
+  background #101e2b
+  color #e5eff8
+  border-radius 12px
+  font 400 .88rem/1.7 var(--mono)
+
+.code-bar
+  justify-content space-between
+  padding 7px 12px 7px 20px
+  border-bottom 1px solid #324451
+  color #c3d1dc
+
+.code-bar svg
+  color #69ecc5
+
+.copy-button
+  background #253746
+  color #f4faff
+  border 1px solid #445868
+  font 500 .85rem/1.4 system-ui, sans-serif
+  padding 6px 12px
+  border-radius 6px
+
+.copy-button:hover
+  background #355064
+
+.code-block :focus-visible
+  outline-color #69ecc5
+
+pre
+  font inherit
+  padding 18px 20px
+  white-space pre-wrap
+  overflow-wrap anywhere
+
+.success
+  margin-top 24px
+  align-items flex-start
+  padding 16px
+  border-radius 10px
+  background var(--tint)
+
+.success p, .success svg, .security svg
+  color var(--color-primary)
+
+.details
+  background var(--color-bg-alt)
+  box-shadow none
+  overflow-wrap anywhere
+
+.details h2
+  font-size 1.25rem
+
+.details dt
+  font-size .87rem
+  margin 18px 0 4px
+
+.details dd
+  font .88rem/1.5 var(--mono)
+
+.details a
+  text-decoration underline
+  text-underline-offset 3px
+
+.security
+  margin-top 52px
+  padding-top 36px
+  border-top 1px solid var(--color-border)
+
+.security-grid
+  margin-top 24px
+  grid-template-columns repeat(4, minmax(0, 1fr))
+
+.security p
+  margin-top 10px
+  font-size .95rem
+
+// Footer
+.site-footer
+  background var(--color-bg-alt)
+  border-top 1px solid var(--color-border)
+  color var(--color-text-secondary)
+  font-size .9rem
+
+.footer-grid
+  grid-template-columns 2fr repeat(3, 1fr)
+  padding 44px 0
 
 .footer-brand p
-  font-size 0.85rem
-  line-height 1.6
+  max-width 290px
+  margin-top 8px
 
-.footer-col h4
-  color white
-  font-size 0.85rem
-  font-weight 600
-  text-transform uppercase
-  letter-spacing 0.05em
-  margin-bottom 16px
+.footer-col h2
+  font-size .92rem
+  letter-spacing normal
+  color var(--color-text)
+  margin-bottom 14px
 
 .footer-col ul
   list-style none
 
-.footer-col li
-  margin-bottom 8px
+.footer-col li + li
+  margin-top 8px
 
-.footer-col a
-  color rgba(255,255,255,0.5)
-  font-size 0.88rem
-  transition color 0.2s
+.site-footer a
+  color inherit
 
-.footer-col a:hover
-  color white
+.site-footer a:hover
+  color var(--color-primary)
+  text-decoration underline
+
+.footer-bottom, .footer-bottom-links
+  display flex
+  flex-wrap wrap
+  gap 16px
 
 .footer-bottom
-  padding-top 24px
-  border-top 1px solid rgba(255,255,255,0.1)
-  display flex
-  flex-direction column
-  gap 12px
-  align-items center
-
-@media (min-width: 768px)
-  .footer-bottom
-    flex-direction row
-    justify-content space-between
-
-.footer-bottom p
-  font-size 0.82rem
-
-.footer-bottom-links
-  display flex
-  gap 16px
-
-.footer-bottom-links a
-  color rgba(255,255,255,0.4)
-  font-size 0.82rem
-
-.footer-bottom-links a:hover
-  color white
-
-/* ===== Repo Page (shared by deb & rpm) ===== */
-.repo-hero
-  background var(--color-bg-alt)
-  color var(--color-text)
-  padding 60px 0 70px
-  position relative
-  overflow hidden
-
-.repo-hero .container
-  position relative
-  z-index 1
-  display flex
-  flex-direction column
-  align-items center
-  text-align center
-
-.repo-hero-logo
-  max-width 100%
-  height auto
-  margin-bottom 24px
-
-.repo-hero h1
-  font-size 2.5rem
-  font-weight 800
-  margin-bottom 12px
-  letter-spacing -0.02em
-
-.repo-hero-tagline
-  font-size 1.15rem
-  color var(--color-text-secondary)
-  max-width 560px
-  margin-bottom 8px
-  line-height 1.7
-
-.repo-features
-  padding 80px 0
-  background var(--color-bg)
-
-.repo-steps
-  padding 80px 0
-  background var(--color-bg-alt)
-
-.steps-grid
-  display grid
-  grid-template-columns 1fr
-  gap 24px
-  max-width 800px
-  margin 0 auto
-
-.step-card
-  background var(--color-bg)
-  border 1px solid var(--color-border)
-  border-radius var(--radius-lg)
-  padding 28px
-  display flex
-  gap 20px
-  align-items flex-start
-
-.step-number
-  width 40px
-  height 40px
-  min-width 40px
-  background var(--color-primary)
-  color white
-  border-radius 50%
-  display flex
-  align-items center
-  justify-content center
-  font-weight 700
-  font-size 1.1rem
-
-.step-content h3
-  font-size 1.1rem
-  font-weight 600
-  margin-bottom 8px
-
-.step-content p
-  font-size 0.9rem
-  color var(--color-text-secondary)
-  margin-bottom 16px
-
-.code-block
-  background var(--color-bg-alt)
-  border 1px solid var(--color-border)
-  border-radius var(--radius-md)
-  padding 48px 16px 16px
-  position relative
-  overflow-x auto
-
-.code-block pre
-  font-family var(--font-mono)
-  font-size 0.85rem
-  line-height 1.6
-  color var(--color-text)
-  white-space pre-wrap
-  margin 0
-
-.copy-button
-  position absolute
-  top 8px
-  right 8px
-  padding 6px 12px
-  background var(--color-bg)
-  border 1px solid var(--color-border)
-  border-radius var(--radius-sm)
-  font-size 0.8rem
-  color var(--color-text-secondary)
-  cursor pointer
-  transition all 0.2s
-  z-index 10
-
-.copy-button:hover
-  border-color var(--color-primary)
-  color var(--color-primary)
-
-.copy-button:active
-  transform scale(0.95)
-
-.copy-button.copied
-  background var(--color-success)
-  border-color var(--color-success)
-  color white
-
-.repo-success
-  max-width 800px
-  margin 32px auto 0
-  display flex
-  gap 16px
-  align-items center
-  padding 20px 24px
-  background #ecfdf5
-  border 1px solid #a7f3d0
-  border-radius var(--radius-lg)
-
-.repo-success-icon
-  font-size 1.5rem
-
-.repo-success-text h4
-  font-size 1rem
-  font-weight 600
-  color #065f46
-  margin-bottom 4px
-
-.repo-success-text p
-  font-size 0.9rem
-  color #047857
-
-.repo-info
-  padding 80px 0
-  background var(--color-bg)
-
-.info-grid
-  display grid
-  grid-template-columns 1fr
-  gap 16px
-  max-width 600px
-  margin 0 auto
-
-.info-card
-  display flex
+  border-top 1px solid var(--color-border)
   justify-content space-between
-  align-items center
-  padding 16px 20px
-  background var(--color-bg-alt)
-  border-radius var(--radius-md)
-  gap 12px
+  padding 24px 0
+  font-size .85rem
 
-.info-card-label
-  font-weight 500
-  font-size 0.9rem
-  color var(--color-text-secondary)
-
-.info-card-value
-  font-size 0.9rem
-  color var(--color-text)
-  font-family var(--font-mono)
-  text-align right
-  word-break break-all
-
-.info-card-value a
-  color var(--color-primary)
-  font-family var(--font-sans)
-
-.info-card-value a:hover
-  color var(--color-primary-dark)
-
-.repo-security
-  padding 80px 0
-  background var(--color-bg-alt)
-
-.security-grid
-  display grid
-  grid-template-columns 1fr
-  gap 20px
-
-@media (min-width: 480px)
-  .security-grid
-    grid-template-columns repeat(2, 1fr)
-    gap 24px
-
-@media (min-width: 768px)
-  .security-grid
-    grid-template-columns repeat(4, 1fr)
-
-.security-card
+.not-found-page
   text-align center
-  padding 28px 20px
-  background var(--color-bg)
-  border 1px solid var(--color-border)
-  border-radius var(--radius-lg)
-  transition all 0.25s
+  padding 100px 0
 
-.security-card:hover
-  border-color var(--color-primary)
-  box-shadow var(--shadow-md)
-  transform translateY(-2px)
+.not-found-code
+  font 700 5rem var(--mono)
+  color var(--color-primary)
 
-.security-icon
-  width 48px
-  height 48px
-  margin 0 auto 16px
-  display flex
-  align-items center
-  justify-content center
-  font-size 1.5rem
-  background var(--color-primary-light)
-  border-radius var(--radius-md)
+.not-found-desc
+  margin 16px 0 28px
+  color var(--color-text-secondary)
 
-.security-card h4
-  font-size 0.95rem
+.not-found-actions a
   font-weight 600
-  margin-bottom 8px
-
-.security-card p
-  font-size 0.85rem
-  color var(--color-text-secondary)
-
-@media (max-width: 479px)
-  .repo-hero
-    padding 40px 0 50px
-  .repo-hero h1
-    font-size 1.8rem
-  .repo-hero-logo
-    max-width 100%
-    height auto
-    margin-bottom 24px
-  .repo-hero-tagline
-    font-size 1rem
-  .step-card
-    flex-direction column
-    align-items center
-    text-align center
-
-/* ===== Section header ===== */
-.section-header
-  text-align center
-  margin-bottom 48px
-
-.section-header h2
-  font-size 2rem
-  font-weight 700
-  margin-bottom 12px
-  letter-spacing -0.01em
-
-.section-header p
-  color var(--color-text-secondary)
-  font-size 1.05rem
-  max-width 520px
-  margin 0 auto
-
-/* ===== Landing Hero ===== */
-.hero
-  padding 80px 0 100px
-  text-align center
-  background linear-gradient(180deg, var(--color-bg-alt) 0%, var(--color-bg) 100%)
-
-.hero .container
-  display flex
-  flex-direction column
-  align-items center
-
-.hero-logo
-  max-width 100%
-  height auto
-  margin-bottom 24px
-
-.hero h1
-  font-size 2.2rem
-  font-weight 800
-  margin-bottom 12px
-  letter-spacing -0.02em
-
-.hero-tagline
-  font-size 1.1rem
-  color var(--color-text-secondary)
-  max-width 560px
-  margin-bottom 28px
-  line-height 1.7
-
-.hero-cta
-  display flex
-  gap 12px
-  flex-wrap wrap
-  justify-content center
-
-.hero-btn
-  display inline-flex
-  align-items center
-  gap 8px
-  padding 14px 28px
-  border-radius var(--radius-md)
-  font-size 1rem
-  font-weight 600
-  transition all 0.2s
-  border none
-  cursor pointer
-
-.hero-btn-primary
-  background var(--color-primary)
-  color white
-  box-shadow 0 4px 14px rgba(37,99,235,0.3)
-
-.hero-btn-primary:hover
-  background var(--color-primary-dark)
-  color white
-  transform translateY(-1px)
-  box-shadow 0 6px 20px rgba(37,99,235,0.4)
-
-.hero-btn-secondary
-  background var(--color-bg)
-  color var(--color-text)
-  border 1px solid var(--color-border)
-
-.hero-btn-secondary:hover
-  background var(--color-border-light)
-  color var(--color-text)
-
-/* ===== Repos Section ===== */
-.repos-section
-  padding 60px 0
-  background var(--color-bg)
-
-.repos-grid
-  display grid
-  grid-template-columns 1fr
-  gap 20px
-  max-width 700px
-  margin 0 auto
-
-@media (min-width: 600px)
-  .repos-grid
-    grid-template-columns repeat(2, 1fr)
-
-@media (min-width: 1024px)
-  .repos-grid
-    grid-template-columns repeat(3, 1fr)
-    max-width 1000px
-
-.repo-card
-  padding 28px 24px
-  border 1px solid var(--color-border)
-  border-radius var(--radius-lg)
-  background var(--color-bg)
-  transition all 0.25s
-  display flex
-  flex-direction column
-
-.repo-card:hover
-  border-color var(--color-primary)
-  box-shadow var(--shadow-md)
-  transform translateY(-2px)
-
-.repo-card-future
-  opacity 0.6
-  cursor default
-
-.repo-card-future:hover
-  transform none
-  border-color var(--color-border)
-  box-shadow none
-
-.repo-icon
-  font-size 2rem
-  margin-bottom 12px
-
-.repo-card h3
-  font-size 1.05rem
-  font-weight 600
-  margin-bottom 8px
-
-.repo-card p
-  font-size 0.88rem
-  color var(--color-text-secondary)
-  line-height 1.6
-  flex 1
-
-.repo-link
-  display inline-flex
-  align-items center
-  margin-top 12px
-  font-weight 500
-  font-size 0.9rem
-  color var(--color-primary)
-
-.repo-link:hover
-  color var(--color-primary-dark)
-
-.repo-coming-soon
-  display inline-block
-  margin-top 12px
-  padding 4px 10px
-  background var(--color-border-light)
-  border-radius 100px
-  font-size 0.78rem
-  color var(--color-text-secondary)
-
-/* ===== Links Section ===== */
-.links-section
-  padding 60px 0
-  background var(--color-bg-alt)
-
-.links-grid
-  display grid
-  grid-template-columns 1fr
-  gap 32px
-
-@media (min-width: 768px)
-  .links-grid
-    grid-template-columns repeat(2, 1fr)
-    gap 40px
-
-@media (min-width: 1024px)
-  .links-grid
-    grid-template-columns repeat(3, 1fr)
-
-.link-category h3
-  font-size 1rem
-  font-weight 600
-  margin-bottom 16px
-  padding-bottom 12px
-  border-bottom 2px solid var(--color-primary)
-  display inline-block
-
-.link-list
-  list-style none
-
-.link-list li
-  margin-bottom 4px
-
-.link-list a
-  display flex
-  align-items center
-  gap 8px
-  padding 8px 12px
-  border-radius var(--radius-sm)
-  color var(--color-text-secondary)
-  font-size 0.9rem
-  transition all 0.15s
-
-.link-list a:hover
-  background var(--color-bg)
-  color var(--color-primary)
-
-.link-list a::before
-  content ''
-  width 5px
-  height 5px
-  border-radius 50%
-  background var(--color-border)
-  flex-shrink 0
-  transition background 0.15s
-
-.link-list a:hover::before
-  background var(--color-primary)
-
-/* ===== Lang Dropdown ===== */
-.lang-dropdown
-  position relative
-
-.lang-toggle
-  display flex
-  align-items center
-  gap 6px
-  padding 6px 10px
-  border 1px solid var(--color-border)
-  border-radius var(--radius-sm)
-  background var(--color-bg)
-  cursor pointer
-  font-size 0.9rem
-  color var(--color-text-secondary)
-  transition all 0.15s
-
-.lang-toggle:hover
-  border-color var(--color-primary)
-  color var(--color-primary)
-
-.lang-toggle .flag
-  font-size 1.1rem
-
-.lang-toggle .arrow
-  font-size 0.65rem
-  transition transform 0.2s
-
-.lang-dropdown.open .lang-toggle .arrow
-  transform rotate(180deg)
-
-.lang-menu
-  display none
-  position absolute
-  top calc(100% + 6px)
-  right 0
-  background var(--color-bg)
-  border 1px solid var(--color-border)
-  border-radius var(--radius-md)
-  box-shadow var(--shadow-lg)
-  min-width 140px
-  overflow-y auto
-  z-index 200
-  padding 6px
-
-.lang-dropdown.open .lang-menu
-  display block
-
-.lang-menu a
-  display flex
-  align-items center
-  gap 10px
-  padding 8px 12px
-  border-radius var(--radius-sm)
-  color var(--color-text)
-  font-size 0.85rem
-  white-space nowrap
-
-.lang-menu a:hover
-  background var(--color-bg-alt)
-  color var(--color-primary)
-
-.lang-menu a .flag
-  font-size 1rem
-  width 20px
-  text-align center
-
-.mobile-menu-btn
-  display flex
-  align-items center
-  justify-content center
-  width 40px
-  height 40px
-  border none
-  background none
-  cursor pointer
-  border-radius var(--radius-sm)
-  color var(--color-text)
-
-.mobile-menu-btn:hover
-  background var(--color-bg-alt)
-
-@media (min-width: 768px)
-  .mobile-menu-btn
-    display none
-
-.mobile-nav
-  display none
-  position fixed
-  top var(--header-height)
-  left 0
-  right 0
-  bottom 0
-  background var(--color-bg)
-  z-index 99
-  padding 20px
-
-.mobile-nav.open
-  display block
-
-.mobile-nav a
-  display block
-  padding 14px 0
-  color var(--color-text)
-  font-size 1.1rem
-  font-weight 500
-  border-bottom 1px solid var(--color-border-light)
-
-.mobile-nav a:hover
-  color var(--color-primary)
-
-.mobile-nav .header-github-link
-  display flex
-  align-items center
-  justify-content space-between
-
-.mobile-lang-list
-  padding 10px 0
-  display flex
-  flex-wrap wrap
-  gap 6px
-
-.mobile-lang-list a
-  display inline-flex
-  align-items center
-  gap 6px
-  padding 6px 12px
-  border 1px solid var(--color-border)
-  border-radius var(--radius-sm)
-  font-size 0.9rem
-  border-bottom none
-  width auto
-
-.mobile-lang-list a:hover
-  border-color var(--color-primary)
-  background var(--color-primary-light)
 
 /* ===== Privacy Policy ===== */
 .privacy-page
@@ -927,6 +547,7 @@ a:hover
   font-size .95rem
 
 .privacy-content a
+  text-decoration underline
   color var(--color-primary)
 
 .privacy-content a:hover
@@ -969,8 +590,8 @@ a:hover
   align-items center
   justify-content center
   padding 8px 20px
-  background #f8fafc
-  border-top 1px solid #e5e5e5
+  background var(--color-bg-alt)
+  border-top 1px solid var(--color-border)
 
   // When JS activates it, restore intended layout
   &.carbon-ad-active
@@ -986,7 +607,7 @@ a:hover
     padding 0
     border none
     max-width 300px
-    background #fff
+    background var(--color-bg)
     border-radius 10px
     box-shadow 0 10px 15px -3px rgba(0, 0, 0, 0.08), 0 4px 6px -4px rgba(0, 0, 0, 0.04)
 
@@ -1003,53 +624,190 @@ a:hover
       background transparent
       box-shadow none
 
-/* ===== 404 Page ===== */
-.not-found-page
-  min-height calc(100vh - var(--header-height))
-  display flex
-  align-items center
-  justify-content center
-  padding 60px 0
-  background linear-gradient(180deg, var(--color-bg-alt) 0%, var(--color-bg) 100%)
+@media (max-width: 1080px)
+  .hero-art
+    width 50%
+    height auto
 
-.not-found-content
-  text-align center
-  max-width 560px
-  margin 0 auto
+  .hero p
+    max-width 56%
 
-.not-found-code
-  font-size 8rem
-  font-weight 900
-  line-height 1
-  letter-spacing -0.04em
-  background linear-gradient(135deg, var(--color-primary) 0%, var(--color-accent) 100%)
-  -webkit-background-clip text
-  background-clip text
-  -webkit-text-fill-color transparent
-  margin-bottom 16px
+  .guide-grid
+    gap 24px
+    grid-template-columns minmax(0, 1fr) 300px
 
-@media (max-width: 479px)
-  .not-found-code
-    font-size 5rem
+  .security-grid
+    grid-template-columns repeat(2, minmax(0, 1fr))
 
-.not-found-title
-  font-size 1.8rem
-  font-weight 700
-  margin-bottom 12px
-  letter-spacing -0.01em
+@media (max-width: 880px)
+  .container
+    width calc(100% - 40px)
 
-@media (max-width: 479px)
-  .not-found-title
-    font-size 1.4rem
+  .header-inner
+    gap 24px
 
-.not-found-desc
-  font-size 1.05rem
-  color var(--color-text-secondary)
-  margin-bottom 32px
-  line-height 1.7
+  .header-nav
+    gap 20px
 
-.not-found-actions
-  display flex
-  gap 12px
-  flex-wrap wrap
-  justify-content center
+  .hero-content
+    padding 36px 0
+
+  .hero-art
+    width 45%
+
+  .hero p
+    font-size 1rem
+
+  .repo-grid, .guide-grid
+    grid-template-columns minmax(0, 1fr)
+    gap 16px
+
+  .guide-grid
+    gap 36px
+
+  .repo-card p
+    max-width none
+
+  .footer-grid
+    grid-template-columns repeat(3, 1fr)
+
+  .footer-brand
+    grid-column 1 / -1
+
+  .footer-brand p
+    max-width none
+
+@media (max-width: 740px)
+  .header-inner
+    padding-top 10px
+    flex-wrap wrap
+    gap 4px
+
+  .header-inner img
+    width 110px
+    height auto
+
+  .header-nav
+    order 1
+    width 100%
+    justify-content space-around
+    height 46px
+
+  .header-actions, .features
+    gap 4px
+
+  .github span
+    display none
+
+  .home, .guide, .privacy-page
+    padding 24px 0 44px
+
+  .hero-art
+    top auto
+    bottom 0
+    transform none
+    width 42%
+
+  .hero h1
+    font-size 2rem
+
+  .hero p
+    max-width 64%
+
+  .features
+    align-items flex-start
+    flex-direction column
+    gap 10px
+    margin-top 20px
+
+  .repositories
+    margin-top 30px
+
+  .section-heading
+    flex-wrap wrap
+
+  .repo-grid
+    margin-top 16px
+
+  .repo-card, .details
+    padding 20px
+
+  .repo-title h3
+    font-size 1.2rem
+
+  .repo-title img
+    width 36px
+    height 36px
+
+  .repo-title
+    gap 10px
+
+  .footer-grid
+    gap 24px 12px
+    font-size .84rem
+
+  .privacy-content
+    overflow-wrap anywhere
+
+  .privacy-content th, .privacy-content td
+    padding 8px
+
+@media (max-width: 540px)
+  .container
+    width calc(100% - 32px)
+
+  .hero-art
+    width 210px
+
+  .hero-content
+    padding 16px 0 28px
+
+  .hero h1
+    font-size clamp(1.85rem, 8.6vw, 2.3rem)
+
+  .hero p
+    max-width none
+    margin-bottom 42px
+
+  .features
+    font-size .8rem
+
+  .section-heading
+    align-items flex-start
+    flex-direction column
+
+  .card-bottom strong, .section-heading a
+    font-size .88rem
+
+  .security-grid, .footer-grid
+    grid-template-columns minmax(0, 1fr)
+
+  .footer-col ul
+    display flex
+    flex-wrap wrap
+    gap 8px 16px
+
+  .footer-col li + li
+    margin-top 0
+
+@media (max-width: 380px)
+  .header-inner img
+    width 92px
+
+  summary, .github
+    padding 0 5px
+
+  .hero-art
+    width 165px
+
+  .repo-card
+    padding 18px 14px
+
+  .repo-title h3
+    font-size 1.05rem
+
+  .repo-title code
+    padding 3px 5px
+
+  .card-bottom span
+    font-size .78rem

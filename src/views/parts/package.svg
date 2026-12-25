@@ -1,0 +1,91 @@
+<svg class="hero-art" aria-hidden="true" xmlns="http://www.w3.org/2000/svg" xmlns:xlink="http://www.w3.org/1999/xlink" viewBox="0 0 560 320" fill="none">
+  <defs>
+    <pattern id="grid" width="88" height="44" patternUnits="userSpaceOnUse">
+      <path d="M0 0 88 44M88 0 0 44" stroke="currentColor" stroke-opacity=".14" stroke-width=".8"/>
+    </pattern>
+    <!-- Fade the entire backdrop to transparent before its bounding box. -->
+    <radialGradient id="fade">
+      <stop offset=".38" stop-color="white"/>
+      <stop offset=".64" stop-color="white" stop-opacity=".79"/>
+      <stop offset=".9" stop-color="white" stop-opacity=".1"/>
+      <stop offset="1" stop-color="white" stop-opacity="0"/>
+    </radialGradient>
+    <mask id="edges"><path fill="url(#fade)" d="M0 0h560v320H0z"/></mask>
+    <radialGradient id="light">
+      <stop stop-color="#1ed5ab" stop-opacity=".39"/>
+      <stop offset="1" stop-color="#159389" stop-opacity="0"/>
+    </radialGradient>
+    <linearGradient id="base">
+      <stop stop-color="var(--base-light)"/>
+      <stop offset=".5" stop-color="var(--base-mid)"/>
+      <stop offset=".5" stop-color="var(--base-shade)"/>
+      <stop offset="1" stop-color="var(--base-edge)"/>
+    </linearGradient>
+    <linearGradient id="lid" x2=".7" y2="1">
+      <stop stop-color="var(--lid)"/>
+      <stop offset=".55" stop-color="var(--lid-mid)"/>
+      <stop offset="1" stop-color="var(--highlight)"/>
+    </linearGradient>
+    <linearGradient id="left" x2=".85" y2="1">
+      <stop stop-color="var(--front)"/>
+      <stop offset="1" stop-color="var(--front-shade)"/>
+    </linearGradient>
+    <linearGradient id="right" x2=".35" y2="1">
+      <stop stop-color="var(--side)"/>
+      <stop offset="1" stop-color="var(--side-shade)"/>
+    </linearGradient>
+    <g id="platform" stroke-linejoin="round">
+      <path d="M-114 0v14L0 71l114-57V0" fill="url(#base)" stroke="var(--rim)"/>
+      <path d="M-114 0 0-57 114 0 0 57Z" fill="var(--platform)" stroke="var(--rim)"/>
+      <path d="M-102 0 0-51 102 0 0 51Z" stroke="var(--rim)"/>
+      <path d="M-100 14l27 13.5m4 2 6 3m4 2 4 2" stroke="currentColor" stroke-width="2"/>
+      <path d="M76 26l5-2.5m4-2 5-2.5m4-2 5-2.5" stroke="currentColor" stroke-width="2"/>
+    </g>
+    <g id="node">
+      <path d="M-10 0 0-5 10 0 0 5Z" stroke="#48c2ab" fill="var(--platform)"/>
+      <circle r="2.5" fill="currentColor"/>
+    </g>
+    <path id="spark" d="M-6 0Q0 0 0-8 0 0 6 0 0 0 0 8 0 0-6 0" fill="currentColor"/>
+  </defs>
+  <g mask="url(#edges)">
+    <path fill="url(#grid)" d="M0 0h560v320H0z"/>
+    <ellipse cx="308" cy="175" rx="240" ry="182" fill="url(#light)"/>
+    <g stroke="currentColor">
+      <path d="M0 66 110 121l44-22 88 44m132 66 110 55 110-55M88 330l176-88m132-110 88-44 77 38.5" stroke-opacity=".65"/>
+      <path d="M0 264 132 198l44 22 88-44M352 220l132-66 44 22 88-44M154 0l110 55m132 209 132 66" stroke-dasharray="4 5"/>
+    </g>
+    <use xlink:href="#node" x="154" y="99"/>
+    <use xlink:href="#node" x="132" y="198"/>
+    <use xlink:href="#node" x="484" y="88"/>
+    <use xlink:href="#node" x="484" y="264"/>
+  </g>
+  <use xlink:href="#spark" x="194" y="48"/>
+  <use xlink:href="#spark" x="464" y="185"/>
+  <use xlink:href="#spark" x="152" y="252"/>
+  <g fill="currentColor">
+    <path opacity=".86" d="M173 145h8v8h-8zM428 108h7v7h-7zM405 61h4v4h-4z"/>
+    <path opacity=".48" d="M178 135h5v5h-5zM162 156h6v6h-6zM439 118h5v5h-5zM422 96h4v4h-4z"/>
+    <path opacity=".25" d="M149 144h4v4h-4zM187 142h4v4h-4zM448 100h6v6h-6zM434 86h4v4h-4z"/>
+  </g>
+  <g transform="translate(308 0)">
+    <use xlink:href="#platform" y="217"/>
+    <use xlink:href="#platform" y="188"/>
+    <ellipse cy="185" rx="122" ry="66" fill="url(#light)"/>
+    <g stroke-linejoin="round" stroke="var(--outline)" stroke-width="1.5">
+      <path fill="url(#left)" d="M-86 78 0 121v97l-86-43Z"/>
+      <path fill="url(#right)" d="M86 78 0 121v97l86-43Z"/>
+      <path fill="url(#lid)" d="M-86 78 0 35 86 78 0 121Z"/>
+    </g>
+    <path fill="var(--tape)" fill-opacity=".68" d="M-56 63l23-11.5 86 43V122l-11-2-12 14V106Z"/>
+    <path stroke="#cefff3" stroke-opacity=".65" d="M-56 63l86 43v28m-63-82.5 86 43V122"/>
+    <!-- The terminal and the original pixel wordmark share the front face. -->
+    <g transform="translate(-43 148) skewY(26.565)">
+      <path stroke="var(--ink)" stroke-width="4.5" stroke-linejoin="round" d="M-17-30l12 12-12 12M0-6h16"/>
+      <image href="https://electerm.org/electerm.png" x="-38" y="5" width="76" height="26.4"/>
+    </g>
+    <g transform="translate(40 170) skewY(-26.565)" stroke="currentColor">
+      <path stroke-width="3" d="M0 0v15m6-15v15m10-15v15m8-15v15"/>
+      <path d="M10 0v15M20 0v15M29 0v15M32 0v15"/>
+    </g>
+  </g>
+</svg>
